@@ -2,10 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:3000');
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://cobidaluot-cu.vercel.app';
 
   const lastModified = new Date('2026-12-26T00:00:00.000Z');
 
