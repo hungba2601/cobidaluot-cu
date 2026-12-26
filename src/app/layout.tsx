@@ -53,6 +53,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "V-SCwoJVGAO6nOXBH0PrE25lW1NkyFlx8IB87W5nsqU",
+  },
   icons: {
     icon: "/images/logo-circle.jpg",
     apple: "/images/logo-circle.jpg",
