@@ -605,6 +605,14 @@ export function StorefrontClient() {
       <footer className="mt-6 border-t border-slate-200 bg-white py-5">
         <div className="mx-auto flex max-w-[1640px] flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
+            <Link
+              href="/admin"
+              title="Quản trị"
+              aria-label="Quản trị"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-slate-200/80 bg-slate-50 text-slate-300 transition hover:border-slate-400 hover:text-slate-600"
+            >
+              <Lock className="h-3 w-3" />
+            </Link>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-circle.jpg"
@@ -656,14 +664,6 @@ export function StorefrontClient() {
                 TikTok
               </a>
             )}
-            <Link
-              href="/admin"
-              title="Quản trị"
-              aria-label="Quản trị"
-              className="flex h-6 w-6 items-center justify-center rounded border border-slate-200/80 bg-slate-50 text-slate-300 transition hover:border-slate-400 hover:text-slate-600"
-            >
-              <Lock className="h-3 w-3" />
-            </Link>
           </div>
         </div>
       </footer>
