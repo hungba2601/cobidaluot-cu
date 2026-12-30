@@ -346,7 +346,7 @@ export function StorefrontClient() {
               </span>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setZaloQrOpen(true)}
@@ -355,6 +355,28 @@ export function StorefrontClient() {
                 <Phone className="h-4 w-4" />
                 <span>Hotline / Zalo: {settings.zalo_phone}</span>
               </button>
+
+              {settings.social_links?.facebook && (
+                <a
+                  href={settings.social_links.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1877F2] px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-blue-700 sm:text-sm"
+                >
+                  <span>Facebook</span>
+                </a>
+              )}
+
+              {settings.social_links?.tiktok && (
+                <a
+                  href={settings.social_links.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-slate-800 sm:text-sm"
+                >
+                  <span>TikTok</span>
+                </a>
+              )}
             </div>
           </div>
 
