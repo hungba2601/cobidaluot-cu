@@ -376,6 +376,28 @@ const BRANDS: BrandItem[] = [
       </svg>
     ),
   },
+  {
+    id: 'allin',
+    name: 'ALLin Cue',
+    url: '',
+    render: () => (
+      <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="ALLin Cue">
+        <text
+          x="70"
+          y="29"
+          textAnchor="middle"
+          fontFamily="system-ui, sans-serif"
+          fontSize="17"
+          fontWeight="900"
+          letterSpacing="1.5"
+          fill="#F8FAFC"
+        >
+          ALL<tspan fill="#38BDF8">in</tspan>{' '}
+          <tspan fontSize="12" fontWeight="800" fill="#CBD5E1">CUE</tspan>
+        </text>
+      </svg>
+    ),
+  },
 ];
 
 export function BrandLogos() {
