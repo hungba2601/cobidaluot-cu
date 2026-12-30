@@ -5,6 +5,7 @@ import React from 'react';
 interface BrandItem {
   id: string;
   name: string;
+  url: string;
   render: () => React.ReactNode;
 }
 
@@ -12,6 +13,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'predator',
     name: 'Predator Cues',
+    url: 'https://www.predatorcues.com/',
     render: () => (
       <svg viewBox="0 0 150 44" className="h-7 w-full" aria-label="Predator">
         <path
@@ -37,6 +39,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'mezz',
     name: 'Mezz Cues',
+    url: 'https://mezzcue.com/en/',
     render: () => (
       <svg viewBox="0 0 150 44" className="h-7 w-full" aria-label="Mezz Cues">
         <path
@@ -65,6 +68,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'fury',
     name: 'Fury Cues',
+    url: 'https://www.furycues.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Fury">
         <text
@@ -85,6 +89,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'peri',
     name: 'Peri Cues',
+    url: 'https://www.pericues-int.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Peri">
         <text
@@ -113,6 +118,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'how',
     name: 'HOW Cues',
+    url: 'https://howcue.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="HOW">
         <polygon
@@ -139,6 +145,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'jflowers',
     name: 'JFlowers / JF',
+    url: 'https://jflowerscues.com/',
     render: () => (
       <svg viewBox="0 0 150 44" className="h-7 w-full" aria-label="JFlowers JF">
         <circle cx="24" cy="22" r="12" fill="none" stroke="#FBBF24" strokeWidth="2" />
@@ -171,6 +178,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'cuetec',
     name: 'Cuetec Cues',
+    url: 'https://www.cuetec.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Cuetec">
         <text
@@ -192,6 +200,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'taom',
     name: 'Taom Billiards',
+    url: 'https://taombilliards.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Taom">
         <rect
@@ -222,6 +231,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'poison',
     name: 'Poison Billiards',
+    url: 'https://www.poisoncues.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Poison">
         <text
@@ -242,6 +252,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'omin',
     name: 'Omin Cues',
+    url: 'https://en.omincues.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Omin">
         <text
@@ -262,6 +273,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'jacoby',
     name: 'Jacoby Custom Cues',
+    url: 'https://jacobycustomcues.com/',
     render: () => (
       <svg viewBox="0 0 150 44" className="h-7 w-full" aria-label="Jacoby">
         <text
@@ -293,6 +305,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'universal',
     name: 'Universal Cues',
+    url: 'https://www.universal-billiard.com/',
     render: () => (
       <svg viewBox="0 0 150 44" className="h-7 w-full" aria-label="Universal Cues">
         <text
@@ -324,6 +337,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'dragon',
     name: 'Dragon Cues',
+    url: 'https://www.dragonbilliards.tw/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="Dragon Cues">
         <text
@@ -344,6 +358,7 @@ const BRANDS: BrandItem[] = [
   {
     id: 'tp',
     name: 'TP Cues',
+    url: 'https://www.tpbilliards.com/',
     render: () => (
       <svg viewBox="0 0 140 44" className="h-7 w-full" aria-label="TP Cues">
         <text
@@ -376,13 +391,16 @@ export function BrandLogos() {
       </div>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5">
         {BRANDS.map((brand) => (
-          <div
+          <a
             key={brand.id}
-            title={brand.name}
-            className="flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 transition hover:border-white/30 hover:bg-white/10"
+            href={brand.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Truy cập trang chủ ${brand.name}`}
+            className="flex cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 transition hover:scale-[1.03] hover:border-amber-300/60 hover:bg-white/15"
           >
             {brand.render()}
-          </div>
+          </a>
         ))}
       </div>
     </div>
