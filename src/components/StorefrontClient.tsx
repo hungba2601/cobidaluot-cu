@@ -327,7 +327,7 @@ export function StorefrontClient() {
               </span>
             </h2>
 
-            <p className="mt-2.5 max-w-lg text-xs font-medium leading-relaxed text-slate-700 sm:text-sm">
+            <p className="mt-2.5 max-w-lg text-xs font-semibold leading-relaxed text-black sm:text-sm">
               Tuyển chọn các thương hiệu hàng đầu và chính hãng + Phụ Kiện
             </p>
 
@@ -340,8 +340,8 @@ export function StorefrontClient() {
                 <Award className="h-4 w-4 text-[#0D9488]" />
                 Bảo hành chuẩn xác
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Truck className="h-4 w-4 text-[#0D9488]" />
+              <span className="inline-flex items-center gap-1.5 font-bold text-blue-600">
+                <Truck className="h-4 w-4 text-blue-600" />
                 Giao hàng toàn quốc và nước ngoài
               </span>
             </div>
@@ -350,7 +350,7 @@ export function StorefrontClient() {
               <button
                 type="button"
                 onClick={() => setZaloQrOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#334155] px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:from-[#0F172A] hover:to-[#1E293B] sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-red-700 sm:text-sm"
               >
                 <Phone className="h-4 w-4" />
                 <span>Hotline / Zalo: {settings.zalo_phone}</span>
