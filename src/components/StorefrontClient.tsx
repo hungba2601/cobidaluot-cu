@@ -306,7 +306,7 @@ export function StorefrontClient() {
         <img
           src="/images/hero-banner.jpg"
           alt={`${settings.store_name} — Cơ Bida Lướt & Phụ Kiện Chính Hãng`}
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[90%_22%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#E5E9EF] via-[#E5E9EF]/85 to-slate-900/20" />
 
@@ -358,9 +358,64 @@ export function StorefrontClient() {
             </div>
           </div>
 
-          {/* Right: 14 Brand Logos */}
-          <div className="lg:col-span-7">
+          {/* Right: 14 Brand Logos + 2 Billiard Balls below */}
+          <div className="relative lg:col-span-7 lg:pb-6">
             <BrandLogos />
+
+            {/* 2 Glossy Billiard Balls */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none mt-3 hidden items-end justify-end gap-2 pr-2 sm:flex lg:mt-2"
+            >
+              <svg viewBox="0 0 120 64" className="h-14 w-28 drop-shadow-md">
+                <defs>
+                  <radialGradient id="ball9" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stopColor="#FEF9C3" />
+                    <stop offset="45%" stopColor="#FACC15" />
+                    <stop offset="100%" stopColor="#CA8A04" />
+                  </radialGradient>
+                  <radialGradient id="ball2" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stopColor="#93C5FD" />
+                    <stop offset="45%" stopColor="#2563EB" />
+                    <stop offset="100%" stopColor="#1E3A8A" />
+                  </radialGradient>
+                </defs>
+                {/* Shadow */}
+                <ellipse cx="36" cy="57" rx="22" ry="4" fill="rgba(15,23,42,0.28)" />
+                <ellipse cx="86" cy="57" rx="22" ry="4" fill="rgba(15,23,42,0.28)" />
+                {/* 9-Ball */}
+                <circle cx="36" cy="31" r="24" fill="#F8FAFC" />
+                <path d="M13 24 Q36 16 59 24 L59 38 Q36 46 13 38 Z" fill="url(#ball9)" />
+                <circle cx="36" cy="31" r="10" fill="#FFFFFF" />
+                <text
+                  x="36"
+                  y="35"
+                  textAnchor="middle"
+                  fontFamily="system-ui, sans-serif"
+                  fontSize="12"
+                  fontWeight="900"
+                  fill="#0F172A"
+                >
+                  9
+                </text>
+                <ellipse cx="27" cy="19" rx="6" ry="3.5" transform="rotate(-25 27 19)" fill="rgba(255,255,255,0.65)" />
+                {/* 2-Ball */}
+                <circle cx="86" cy="31" r="24" fill="url(#ball2)" />
+                <circle cx="86" cy="31" r="10" fill="#FFFFFF" />
+                <text
+                  x="86"
+                  y="35"
+                  textAnchor="middle"
+                  fontFamily="system-ui, sans-serif"
+                  fontSize="12"
+                  fontWeight="900"
+                  fill="#0F172A"
+                >
+                  2
+                </text>
+                <ellipse cx="77" cy="19" rx="6" ry="3.5" transform="rotate(-25 77 19)" fill="rgba(255,255,255,0.55)" />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
