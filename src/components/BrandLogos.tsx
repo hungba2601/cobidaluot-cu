@@ -380,13 +380,13 @@ const BRANDS: BrandItem[] = [
 
 export function BrandLogos() {
   return (
-    <div className="rounded-2xl border border-white/15 bg-slate-900/35 p-3 shadow-sm backdrop-blur-sm sm:p-4">
+    <div className="rounded-2xl border border-white/10 bg-slate-900/10 p-3 backdrop-blur-[2px] sm:p-4">
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5">
         {BRANDS.map((brand) => (
           <div
             key={brand.id}
             title={brand.name}
-            className="flex items-center justify-center rounded-xl border border-white/10 bg-slate-900/20 px-2 py-1.5"
+            className="flex items-center justify-center rounded-xl border border-white/10 bg-slate-900/10 px-2 py-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
           >
             {brand.render()}
           </div>

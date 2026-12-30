@@ -308,7 +308,7 @@ export function StorefrontClient() {
           alt={`${settings.store_name} — Cơ Bida Lướt & Phụ Kiện Chính Hãng`}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#E5E9EF] via-[#E5E9EF]/90 to-slate-900/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#E5E9EF] via-[#E5E9EF]/85 to-slate-900/20" />
 
         <div className="relative z-10 mx-auto grid max-w-[1640px] grid-cols-1 items-center gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:px-8">
           {/* Left: Store Info */}
