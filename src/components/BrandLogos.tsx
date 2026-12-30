@@ -381,26 +381,15 @@ const BRANDS: BrandItem[] = [
 export function BrandLogos() {
   return (
     <div className="rounded-2xl border border-white/20 bg-slate-900/75 p-3 shadow-lg backdrop-blur-md sm:p-4">
-      <div className="mb-2 flex items-center justify-between px-1">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
-          Thương hiệu phân phối chính hãng
-        </span>
-        <span className="text-[10px] font-semibold text-amber-300">
-          14 Hãng Bi-a
-        </span>
-      </div>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5">
         {BRANDS.map((brand) => (
-          <a
+          <div
             key={brand.id}
-            href={brand.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`Truy cập trang chủ ${brand.name}`}
-            className="flex cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-white/5 px-2 py-1.5 transition hover:scale-[1.03] hover:border-amber-300/60 hover:bg-white/15"
+            title={brand.name}
+            className="flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-2 py-1.5"
           >
             {brand.render()}
-          </a>
+          </div>
         ))}
       </div>
     </div>
