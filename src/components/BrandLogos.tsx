@@ -386,7 +386,7 @@ export function BrandLogos() {
           <div
             key={brand.id}
             title={brand.name}
-            className="flex items-center justify-center rounded-xl border border-white/10 bg-slate-900/10 px-2 py-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+            className="flex items-center justify-center rounded-xl border border-white/25 bg-slate-900/40 px-2.5 py-2 shadow-sm drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
           >
             {brand.render()}
           </div>
