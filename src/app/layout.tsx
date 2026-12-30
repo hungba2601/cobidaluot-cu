@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | THE WALL CUE",
   },
   description:
-    "Chuyên mua bán cơ bida cũ, cơ bi da cũ, cơ bida lướt chính hãng (Predator, Mezz, Longoni, Fury, Cuetec...) và phụ kiện bida (bao tay, lơ, đầu cơ, hộp cơ). Bảo hành chuẩn xác tại TP.HCM, giao hàng toàn quốc.",
+    "Chuyên mua bán cơ bida cũ, cơ bi da cũ, cơ bida lướt chính hãng (Predator, Mezz, JFlowers, Fury, Cuetec...) và phụ kiện bida (bao tay, lơ, đầu cơ, hộp cơ). Bảo hành chuẩn xác tại TP.HCM, giao hàng toàn quốc.",
   keywords: [
     "cơ bida cũ",
     "cơ bi da cũ",

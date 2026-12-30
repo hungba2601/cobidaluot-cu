@@ -573,7 +573,7 @@ export function StorefrontClient() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -594,7 +594,7 @@ export function StorefrontClient() {
           <p className="mt-1.5">
             Cửa hàng chuyên mua bán, trao đổi <strong>cơ bida cũ</strong>,{' '}
             <strong>cơ bi da cũ</strong>, cơ bida lướt tuyển chọn (Predator, Mezz,
-            Longoni, Fury, Cuetec...) và phụ kiện bida (bao tay, lơ, đầu cơ, hộp cơ).
+            JFlowers, Fury, Cuetec...) và phụ kiện bida (bao tay, lơ, đầu cơ, hộp cơ).
             Tất cả sản phẩm đều được kiểm tra thẳng ngọn kỹ lưỡng, bảo hành uy tín
             {settings.address ? ` tại ${settings.address}` : ''} và giao hàng toàn quốc.
           </p>

@@ -54,14 +54,14 @@ const SAMPLE_CUES: Record<number, Partial<Product>> = {
     video_url: '',
   },
   3: {
-    name: 'Cơ Carom 3C Longoni Armonia',
-    price: 16200000,
+    name: 'Cơ Fury AE-02 Chính Hãng',
+    price: 4200000,
     status: 'in_stock',
-    short_desc: 'Dòng cơ Carom 3 băng chuyên nghiệp chuẩn thi đấu Ý.',
+    short_desc: 'Dòng cơ Fury chuyên nghiệp, ngọn chuẩn thi đấu, cảm giác đầm tay.',
     description:
-      '- Thương hiệu: Longoni Italy\n- Ngọn: S20 K69 (2 ngọn đi kèm)\n- Ren: VP2 Titanium\n- Trọng lượng: 520g',
+      '- Thương hiệu: Fury Cues\n- Ngọn: HT Evolution 12.5mm\n- Đầu tẩy: Kamui\n- Trọng lượng: 19oz',
     images: [
-      svgPlaceholder('CO-03', 'Longoni Armonia 3C', '#0D9488', '#ECFDF5', '#D1FAE5'),
+      svgPlaceholder('CO-03', 'Fury AE-02', '#DC2626', '#FEF2F2', '#FEE2E2'),
     ],
     video_url: '',
   },

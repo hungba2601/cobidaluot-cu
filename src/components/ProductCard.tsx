@@ -15,7 +15,7 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
 
   if (isEmpty) {
     return (
-      <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300/80 bg-white/60 p-4 text-center transition hover:border-slate-400">
+      <div className="flex min-h-[210px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300/80 bg-white/60 p-4 text-center transition hover:border-slate-400">
         <span className="mb-2 inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-500">
           {product.id}
         </span>
@@ -36,9 +36,9 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       onClick={() => onSelect(product)}
       className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0D9488]/50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
     >
-      {/* Thumbnail (Vertical 3:4 for phone story/Zalo/TikTok photos) */}
-      <div className="p-2.5 pb-0">
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-slate-100">
+      {/* Thumbnail (Compact 1:1 Square) */}
+      <div className="p-2 pb-0">
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
           {coverImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -78,23 +78,23 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-between p-3.5 pt-3">
+      <div className="flex flex-1 flex-col justify-between p-3 pt-2.5">
         <div>
-          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[#0F172A] group-hover:text-[#0D9488] sm:text-[15px]">
+          <h3 className="line-clamp-2 text-xs font-bold leading-snug text-[#0F172A] group-hover:text-[#0D9488] sm:text-sm">
             {product.name}
           </h3>
           {product.short_desc && (
-            <p className="mt-1 line-clamp-2 text-xs text-slate-500">
+            <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">
               {product.short_desc}
             </p>
           )}
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
-          <span className="text-base font-extrabold text-[#EA580C] sm:text-lg">
+        <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2">
+          <span className="text-sm font-extrabold text-[#EA580C] sm:text-base">
             {formatVND(product.price)}
           </span>
-          <span className="text-[11px] font-semibold text-blue-800">
+          <span className="text-[10px] font-semibold text-blue-800">
             Mã hàng: <span className="font-mono">{product.id}</span>
           </span>
         </div>
