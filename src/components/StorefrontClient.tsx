@@ -12,10 +12,16 @@ import {
   Eye,
   Phone,
   ArrowUpDown,
+  ShieldCheck,
+  Award,
+  Truck,
+  SlidersHorizontal,
+  RotateCcw,
 } from 'lucide-react';
 import { Product, ProductCategory, StoreData } from '@/types/product';
 import {
   fetchStoreData,
+  formatVND,
   getCachedStoreData,
   IS_GAS_CONFIGURED,
 } from '@/lib/api';
@@ -23,6 +29,21 @@ import { createMockStoreData, DEFAULT_SETTINGS } from '@/lib/mockData';
 import { ProductCard } from './ProductCard';
 import { ProductDetailModal } from './ProductDetailModal';
 import { ZaloQrModal } from './ZaloQrModal';
+import { BrandLogos } from './BrandLogos';
+
+const MIN_PRICE = 100000;
+const MAX_PRICE = 20000000;
+const PRICE_STEP = 100000;
+
+const CUE_TYPE_OPTIONS: { label: string; patterns: string[] }[] = [
+  { label: 'Gậy Mộc', patterns: ['gậy mộc', 'mộc', 'maple', 'gỗ'] },
+  { label: 'Carbon', patterns: ['carbon'] },
+  { label: 'Phá nhảy', patterns: ['phá nhảy', 'phá', 'nhảy', 'break', 'jump', 'rush'] },
+  {
+    label: 'Lẻ ngọn hoặc chuôi',
+    patterns: ['lẻ ngọn hoặc chuôi', 'ngọn lẻ', 'chuôi lẻ', 'lẻ ngọn', 'lẻ chuôi', 'ngọn', 'chuôi'],
+  },
+];
 
 export function StorefrontClient() {
   const [store, setStore] = useState<StoreData>(() => createMockStoreData());
@@ -30,6 +51,9 @@ export function StorefrontClient() {
   const [searchQuery, setSearchQuery] = useState('');
   const [hideEmpty, setHideEmpty] = useState(false);
   const [sortBy, setSortBy] = useState<'default' | 'price_asc' | 'price_desc'>('default');
+  const [minPrice, setMinPrice] = useState(MIN_PRICE);
+  const [maxPrice, setMaxPrice] = useState(MAX_PRICE);
+  const [selectedCueTypes, setSelectedCueTypes] = useState<string[]>([]);
   const [syncing, setSyncing] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [zaloQrOpen, setZaloQrOpen] = useState(false);
@@ -88,6 +112,14 @@ export function StorefrontClient() {
     [store.products]
   );
 
+  const serviceProducts = useMemo(
+    () =>
+      store.products
+        .filter((p) => p.category === 'dich-vu')
+        .sort((a, b) => a.slot_number - b.slot_number),
+    [store.products]
+  );
+
   const cueFilledCount = useMemo(
     () => cueProducts.filter((p) => p.status !== 'empty' && p.name.trim()).length,
     [cueProducts]
@@ -99,13 +131,45 @@ export function StorefrontClient() {
     [accessoryProducts]
   );
 
+  const serviceFilledCount = useMemo(
+    () =>
+      serviceProducts.filter((p) => p.status !== 'empty' && p.name.trim()).length,
+    [serviceProducts]
+  );
+
+  const hasPriceFilter = minPrice > MIN_PRICE || maxPrice < MAX_PRICE;
+  const hasTypeFilter = selectedCueTypes.length > 0;
+
   const filteredProducts = useMemo(() => {
-    const base = activeTab === 'co-bida' ? cueProducts : accessoryProducts;
+    const base =
+      activeTab === 'co-bida'
+        ? cueProducts
+        : activeTab === 'phu-kien'
+        ? accessoryProducts
+        : serviceProducts;
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = base.filter((item) => {
       const isEmpty = item.status === 'empty' || !item.name.trim();
-      if (hideEmpty && isEmpty) return false;
+      if ((hideEmpty || hasPriceFilter || hasTypeFilter) && isEmpty) return false;
+
+      if (hasPriceFilter) {
+        if (!item.price || item.price < minPrice || item.price > maxPrice) {
+          return false;
+        }
+      }
+
+      if (hasTypeFilter) {
+        const haystack =
+          `${item.name} ${item.short_desc} ${item.description}`.toLowerCase();
+        const matchesAny = selectedCueTypes.some((typeLabel) => {
+          const opt = CUE_TYPE_OPTIONS.find((o) => o.label === typeLabel);
+          if (!opt) return false;
+          return opt.patterns.some((kw) => haystack.includes(kw));
+        });
+        if (!matchesAny) return false;
+      }
+
       if (!q) return true;
       return (
         item.id.toLowerCase().includes(q) ||
@@ -133,7 +197,20 @@ export function StorefrontClient() {
       const bDesc = b.price > 0 ? b.price : -1;
       return bDesc - aDesc || a.slot_number - b.slot_number;
     });
-  }, [activeTab, cueProducts, accessoryProducts, searchQuery, hideEmpty, sortBy]);
+  }, [
+    activeTab,
+    cueProducts,
+    accessoryProducts,
+    serviceProducts,
+    searchQuery,
+    hideEmpty,
+    sortBy,
+    hasPriceFilter,
+    hasTypeFilter,
+    minPrice,
+    maxPrice,
+    selectedCueTypes,
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#EBEEF3] text-[#0F172A]">
@@ -219,34 +296,73 @@ export function StorefrontClient() {
               <MessageCircle className="h-3.5 w-3.5" />
               <span>Zalo Tư Vấn</span>
             </button>
-
-            <Link
-              href="/admin"
-              title="Trang quản trị Admin"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-100 hover:text-[#0F172A]"
-            >
-              <Lock className="h-4 w-4" />
-            </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Banner Full-Width */}
+      {/* Hero Banner Full-Width with 14 Brand Logos */}
       <section className="relative w-full overflow-hidden border-b border-slate-300/70 bg-[#DFE4EA]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hinh1-clean.png"
-          alt={`${settings.store_name} — Cơ Bida & Phụ Kiện Chuyên Nghiệp`}
-          className="block h-auto w-full object-cover"
+          src="/images/hero-banner.jpg"
+          alt={`${settings.store_name} — Cơ Bida Lướt & Phụ Kiện Chính Hãng`}
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <button
-          type="button"
-          onClick={() => setZaloQrOpen(true)}
-          className="absolute bottom-[5%] left-[9.2%] inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1E293B] to-[#334155] px-2.5 py-1 text-[10px] font-bold text-white shadow-md transition hover:from-[#0F172A] hover:to-[#1E293B] sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs md:px-5 md:py-2 md:text-sm"
-        >
-          <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 md:h-4 md:w-4" />
-          <span>Hotline / Zalo: {settings.zalo_phone}</span>
-        </button>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#E5E9EF] via-[#E5E9EF]/90 to-slate-900/55" />
+
+        <div className="relative z-10 mx-auto grid max-w-[1640px] grid-cols-1 items-center gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:px-8">
+          {/* Left: Store Info */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-700">
+                {settings.store_name}®
+              </span>
+              <span className="h-[1.5px] w-14 bg-slate-500/70" />
+            </div>
+
+            <h2 className="mt-2 text-2xl font-black leading-tight tracking-tight text-[#0F172A] sm:text-3xl xl:text-4xl">
+              Cơ Bida Lướt &amp; Phụ Kiện
+              <span className="block font-serif italic font-bold text-slate-700">
+                Chính Hãng
+              </span>
+            </h2>
+
+            <p className="mt-2.5 max-w-lg text-xs font-medium leading-relaxed text-slate-700 sm:text-sm">
+              Tuyển chọn các thương hiệu hàng đầu và chính hãng + Phụ Kiện
+            </p>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-semibold text-slate-800 sm:text-xs">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
+                Hàng chính hãng
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Award className="h-4 w-4 text-[#0D9488]" />
+                Bảo hành chuẩn xác
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Truck className="h-4 w-4 text-[#0D9488]" />
+                Giao hàng toàn quốc và nước ngoài
+              </span>
+            </div>
+
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setZaloQrOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1E293B] to-[#334155] px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:from-[#0F172A] hover:to-[#1E293B] sm:text-sm"
+              >
+                <Phone className="h-4 w-4" />
+                <span>Hotline / Zalo: {settings.zalo_phone}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right: 14 Brand Logos */}
+          <div className="lg:col-span-7">
+            <BrandLogos />
+          </div>
+        </div>
       </section>
 
       {/* Main Content */}
@@ -258,12 +374,12 @@ export function StorefrontClient() {
         )}
 
         {/* Tabs & Filter Toolbar */}
-        <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1 shadow-xs">
+        <div className="mb-4 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setActiveTab('co-bida')}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 sm:text-sm ${
                 activeTab === 'co-bida'
                   ? 'bg-[#0D9488] text-white shadow-xs'
                   : 'text-slate-600 hover:text-[#0F172A]'
@@ -284,7 +400,7 @@ export function StorefrontClient() {
             <button
               type="button"
               onClick={() => setActiveTab('phu-kien')}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${
+              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 sm:text-sm ${
                 activeTab === 'phu-kien'
                   ? 'bg-[#0D9488] text-white shadow-xs'
                   : 'text-slate-600 hover:text-[#0F172A]'
@@ -299,6 +415,27 @@ export function StorefrontClient() {
                 }`}
               >
                 {accFilledCount}/30
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('dich-vu')}
+              className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition sm:px-4 sm:text-sm ${
+                activeTab === 'dich-vu'
+                  ? 'bg-[#0D9488] text-white shadow-xs'
+                  : 'text-slate-600 hover:text-[#0F172A]'
+              }`}
+            >
+              <span>Dịch vụ &amp; Sửa chữa (20 ô)</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] ${
+                  activeTab === 'dich-vu'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {serviceFilledCount}/20
               </span>
             </button>
           </div>
@@ -332,6 +469,99 @@ export function StorefrontClient() {
               {hideEmpty ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
               {hideEmpty ? 'Đang ẩn ô trống' : 'Ẩn ô trống'}
             </button>
+          </div>
+        </div>
+
+        {/* Price Range & Cue Type Filter Bar */}
+        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+          {/* Price Slider */}
+          <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F172A] shrink-0">
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#0D9488]" />
+              <span>Khoảng giá:</span>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-1.5 sm:max-w-md">
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#EA580C]">
+                <span>Từ: {formatVND(minPrice)}</span>
+                <span>Đến: {formatVND(maxPrice)}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  type="range"
+                  min={MIN_PRICE}
+                  max={MAX_PRICE}
+                  step={PRICE_STEP}
+                  value={minPrice}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    setMinPrice(Math.min(val, maxPrice));
+                  }}
+                  aria-label="Giá tối thiểu"
+                  className="h-1.5 w-full cursor-pointer accent-[#0D9488]"
+                />
+                <input
+                  type="range"
+                  min={MIN_PRICE}
+                  max={MAX_PRICE}
+                  step={PRICE_STEP}
+                  value={maxPrice}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    setMaxPrice(Math.max(val, minPrice));
+                  }}
+                  aria-label="Giá tối đa"
+                  className="h-1.5 w-full cursor-pointer accent-[#0D9488]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Cue Type Checkboxes */}
+          <div className="flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4">
+            <span className="text-xs font-bold text-[#0F172A]">Loại cơ:</span>
+            {CUE_TYPE_OPTIONS.map((opt) => {
+              const checked = selectedCueTypes.includes(opt.label);
+              return (
+                <label
+                  key={opt.label}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition select-none ${
+                    checked
+                      ? 'border-[#0D9488] bg-teal-50 text-[#0D9488]'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => {
+                      setSelectedCueTypes((prev) =>
+                        checked
+                          ? prev.filter((item) => item !== opt.label)
+                          : [...prev, opt.label]
+                      );
+                    }}
+                    className="h-3.5 w-3.5 rounded accent-[#0D9488]"
+                  />
+                  <span>{opt.label}</span>
+                </label>
+              );
+            })}
+
+            {(hasPriceFilter || hasTypeFilter) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMinPrice(MIN_PRICE);
+                  setMaxPrice(MAX_PRICE);
+                  setSelectedCueTypes([]);
+                }}
+                className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Xóa lọc
+              </button>
+            )}
           </div>
         </div>
 
@@ -426,8 +656,13 @@ export function StorefrontClient() {
                 TikTok
               </a>
             )}
-            <Link href="/admin" className="font-medium hover:text-[#0D9488]">
-              Quản trị
+            <Link
+              href="/admin"
+              title="Quản trị"
+              aria-label="Quản trị"
+              className="flex h-6 w-6 items-center justify-center rounded border border-slate-200/80 bg-slate-50 text-slate-300 transition hover:border-slate-400 hover:text-slate-600"
+            >
+              <Lock className="h-3 w-3" />
             </Link>
           </div>
         </div>

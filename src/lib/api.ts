@@ -12,13 +12,22 @@ export const GAS_URL = (
 ).trim();
 export const IS_GAS_CONFIGURED = GAS_URL.length > 0;
 
+export function normalizePhone(rawPhone: string): string {
+  const digits = (rawPhone || '').replace(/\D/g, '');
+  if (!digits) return '0703142601';
+  if (digits.length === 9 && /^[35789]/.test(digits)) {
+    return `0${digits}`;
+  }
+  return digits;
+}
+
 export function formatVND(amount: number): string {
   if (!amount || amount <= 0) return 'Liên hệ';
   return new Intl.NumberFormat('vi-VN').format(amount) + ' đ';
 }
 
 export function buildZaloLink(phone: string, product?: Product): string {
-  const cleanPhone = (phone || '0901234567').replace(/\D/g, '');
+  const cleanPhone = normalizePhone(phone);
   const base = `https://zalo.me/${cleanPhone}`;
   if (!product || !product.name) return base;
   const text = `Chào shop, mình quan tâm sản phẩm ${product.name} - Mã ${product.id}`;
@@ -48,10 +57,44 @@ export function saveCachedStoreData(data: StoreData): void {
   }
 }
 
+function ensureAllSlots(products: Product[]): Product[] {
+  const existingIds = new Set(products.map((p) => p.id));
+  const result = [...products];
+  const now = '2026-01-01T00:00:00.000Z';
+
+  for (let i = 1; i <= 20; i++) {
+    const id = `DV-${String(i).padStart(2, '0')}`;
+    if (!existingIds.has(id)) {
+      result.push({
+        id,
+        category: 'dich-vu',
+        slot_number: i,
+        name: '',
+        price: 0,
+        status: 'empty',
+        short_desc: '',
+        description: '',
+        images: [],
+        video_url: '',
+        updated_at: now,
+      });
+    }
+  }
+  return result;
+}
+
 function getOrInitDemoData(): StoreData {
   const existing = getCachedStoreData();
-  if (existing && Array.isArray(existing.products) && existing.products.length === 80) {
-    return { ...existing, isDemo: true };
+  if (existing && Array.isArray(existing.products) && existing.products.length >= 80) {
+    return {
+      ...existing,
+      products: ensureAllSlots(existing.products),
+      settings: {
+        ...existing.settings,
+        zalo_phone: normalizePhone(existing.settings?.zalo_phone || ''),
+      },
+      isDemo: true,
+    };
   }
   const fresh = createMockStoreData();
   saveCachedStoreData(fresh);
@@ -77,9 +120,13 @@ export async function fetchStoreData(): Promise<StoreData> {
     throw new Error(json.error || 'Không thể tải dữ liệu từ Google Sheets');
   }
 
+  const rawSettings = { ...DEFAULT_SETTINGS, ...(json.settings || {}) };
   const data: StoreData = {
-    products: json.products || [],
-    settings: { ...DEFAULT_SETTINGS, ...(json.settings || {}) },
+    products: ensureAllSlots(json.products || []),
+    settings: {
+      ...rawSettings,
+      zalo_phone: normalizePhone(rawSettings.zalo_phone),
+    },
     fetched_at: json.fetched_at || new Date().toISOString(),
     isDemo: false,
   };

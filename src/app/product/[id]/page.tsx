@@ -125,7 +125,7 @@ function ProductDetailContent() {
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
               <div className="space-y-3">
-                <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                <div className="group relative aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                   {product.images[activeImage] ? (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}

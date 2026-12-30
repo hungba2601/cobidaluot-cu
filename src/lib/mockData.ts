@@ -143,9 +143,9 @@ const SAMPLE_ACCESSORIES: Record<number, Partial<Product>> = {
 };
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  store_name: 'Bida Pro Store',
-  zalo_phone: '0901234567',
-  address: '123 Đường Số 1, Quận 1, TP. Hồ Chí Minh',
+  store_name: 'THE WALL CUE',
+  zalo_phone: '0703142601',
+  address: '35h1 Nguyễn Ảnh Thủ, P. Tân Thới Hiệp, Q.12, TP. Hồ Chí Minh',
   social_links: {
     facebook: 'https://facebook.com',
     tiktok: 'https://tiktok.com',
@@ -188,6 +188,23 @@ export function createMockStoreData(): StoreData {
       description: sample?.description ?? '',
       images: sample?.images ?? [],
       video_url: sample?.video_url ?? '',
+      updated_at: now,
+    });
+  }
+
+  for (let i = 1; i <= 20; i++) {
+    const id = `DV-${String(i).padStart(2, '0')}`;
+    products.push({
+      id,
+      category: 'dich-vu',
+      slot_number: i,
+      name: '',
+      price: 0,
+      status: 'empty',
+      short_desc: '',
+      description: '',
+      images: [],
+      video_url: '',
       updated_at: now,
     });
   }

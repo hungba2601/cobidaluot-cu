@@ -223,7 +223,12 @@ function AdminProductModalContent({
             </span>
             <h3 className="text-base font-bold text-[#0F172A]">
               Chỉnh sửa ô #{product.slot_number} (
-              {product.category === 'co-bida' ? 'Cơ bida' : 'Phụ kiện'})
+              {product.category === 'co-bida'
+                ? 'Cơ bida'
+                : product.category === 'phu-kien'
+                ? 'Phụ kiện'
+                : 'Dịch vụ và sửa chữa'}
+              )
             </h3>
           </div>
           <button
@@ -280,6 +285,47 @@ function AdminProductModalContent({
               </select>
             </div>
           </div>
+
+          {product.category === 'co-bida' && (
+            <div>
+              <label className="mb-1.5 block text-xs font-bold text-slate-700">
+                Phân loại nhanh (để khách tick lọc ngoài trang chủ)
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {['Gậy Mộc', 'Carbon', 'Phá nhảy', 'Lẻ ngọn hoặc chuôi'].map((tag) => {
+                  const active = shortDesc.toLowerCase().includes(tag.toLowerCase());
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => {
+                        if (active) {
+                          setShortDesc((prev) =>
+                            prev
+                              .replace(new RegExp(`\\s*•?\\s*${tag}`, 'gi'), '')
+                              .replace(/^\s*•\s*/, '')
+                              .trim()
+                          );
+                        } else {
+                          setShortDesc((prev) =>
+                            prev.trim() ? `${prev.trim()} • ${tag}` : tag
+                          );
+                        }
+                      }}
+                      className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                        active
+                          ? 'border-[#0D9488] bg-teal-50 text-[#0D9488]'
+                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                      }`}
+                    >
+                      {active ? '✓ ' : '+ '}
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div>
             <label className="mb-1 block text-xs font-bold text-slate-700">

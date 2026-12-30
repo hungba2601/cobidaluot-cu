@@ -52,6 +52,12 @@ function initSheets() {
       rows.push([id, 'phu-kien', i, '', 0, 'empty', '', '', '[]', '', now]);
     }
 
+    // 20 ô Dịch vụ & sửa chữa: DV-01 -> DV-20
+    for (let i = 1; i <= 20; i++) {
+      const id = 'DV-' + String(i).padStart(2, '0');
+      rows.push([id, 'dich-vu', i, '', 0, 'empty', '', '', '[]', '', now]);
+    }
+
     productSheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
     productSheet.setFrozenRows(1);
   }
@@ -294,7 +300,14 @@ function doPost(e) {
       }
 
       if (rowIndex === -1) {
-        return jsonResponse({ ok: false, error: 'Không tìm thấy ô sản phẩm: ' + targetId });
+        // Tự động thêm dòng mới nếu là ô DV-01..DV-20 chưa có trong sheet cũ
+        if (targetId.indexOf('DV-') === 0) {
+          const slotNum = Number(targetId.replace('DV-', '')) || 1;
+          productSheet.appendRow([targetId, 'dich-vu', slotNum, '', 0, 'empty', '', '', '[]', '', new Date().toISOString()]);
+          rowIndex = productSheet.getLastRow();
+        } else {
+          return jsonResponse({ ok: false, error: 'Không tìm thấy ô sản phẩm: ' + targetId });
+        }
       }
 
       const now = new Date().toISOString();

@@ -36,9 +36,9 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       onClick={() => onSelect(product)}
       className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0D9488]/50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
     >
-      {/* Thumbnail */}
+      {/* Thumbnail (Vertical 3:4 for phone story/Zalo/TikTok photos) */}
       <div className="p-2.5 pb-0">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100">
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-slate-100">
           {coverImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

@@ -1,4 +1,4 @@
-export type ProductCategory = 'co-bida' | 'phu-kien';
+export type ProductCategory = 'co-bida' | 'phu-kien' | 'dich-vu';
 
 export type ProductStatus = 'in_stock' | 'out_of_stock' | 'empty';
 
@@ -14,6 +14,7 @@ export interface Product {
   images: string[];
   video_url: string;
   updated_at: string;
+  cue_type?: string;
 }
 
 export interface SocialLinks {

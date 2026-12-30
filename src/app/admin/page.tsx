@@ -189,6 +189,14 @@ export default function AdminPage() {
     [store.products]
   );
 
+  const serviceProducts = useMemo(
+    () =>
+      store.products
+        .filter((p) => p.category === 'dich-vu')
+        .sort((a, b) => a.slot_number - b.slot_number),
+    [store.products]
+  );
+
   const cueCount = useMemo(
     () => cueProducts.filter((p) => p.status !== 'empty' && p.name.trim()).length,
     [cueProducts]
@@ -197,9 +205,18 @@ export default function AdminPage() {
     () => accProducts.filter((p) => p.status !== 'empty' && p.name.trim()).length,
     [accProducts]
   );
+  const serviceCount = useMemo(
+    () => serviceProducts.filter((p) => p.status !== 'empty' && p.name.trim()).length,
+    [serviceProducts]
+  );
 
   const visibleProducts = useMemo(() => {
-    const list = activeTab === 'co-bida' ? cueProducts : accProducts;
+    const list =
+      activeTab === 'co-bida'
+        ? cueProducts
+        : activeTab === 'phu-kien'
+        ? accProducts
+        : serviceProducts;
     const q = searchQuery.trim().toLowerCase();
     if (!q) return list;
     return list.filter(
@@ -207,7 +224,7 @@ export default function AdminPage() {
         p.id.toLowerCase().includes(q) ||
         p.name.toLowerCase().includes(q)
     );
-  }, [activeTab, cueProducts, accProducts, searchQuery]);
+  }, [activeTab, cueProducts, accProducts, serviceProducts, searchQuery]);
 
   // Login View
   if (!token) {
@@ -314,6 +331,10 @@ export default function AdminPage() {
                 <span>
                   Đã đăng <strong className="text-[#0D9488]">{accCount}/30</strong> phụ kiện
                 </span>
+                <span>•</span>
+                <span>
+                  Đã đăng <strong className="text-[#0D9488]">{serviceCount}/20</strong> dịch vụ
+                </span>
               </div>
             </div>
           </div>
@@ -397,6 +418,17 @@ export default function AdminPage() {
               }`}
             >
               Phụ Kiện (30 ô)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('dich-vu')}
+              className={`rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+                activeTab === 'dich-vu'
+                  ? 'bg-[#0D9488] text-white'
+                  : 'text-slate-600 hover:text-[#0F172A]'
+              }`}
+            >
+              Dịch vụ &amp; Sửa chữa (20 ô)
             </button>
           </div>
 

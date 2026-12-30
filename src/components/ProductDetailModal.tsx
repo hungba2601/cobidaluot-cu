@@ -122,7 +122,7 @@ function ProductDetailModalContent({
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Left: Gallery */}
             <div className="space-y-3">
-              <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+              <div className="group relative aspect-[3/4] max-h-[460px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                 {currentImage ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}

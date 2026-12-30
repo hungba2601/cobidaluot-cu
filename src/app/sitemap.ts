@@ -35,5 +35,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  for (let i = 1; i <= 20; i++) {
+    const id = `DV-${String(i).padStart(2, '0')}`;
+    routes.push({
+      url: `${siteUrl}/product/${id}`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    });
+  }
+
   return routes;
 }
