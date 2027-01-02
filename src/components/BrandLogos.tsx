@@ -4,7 +4,7 @@ import React from 'react';
 
 export function BrandLogos() {
   return (
-    <div className="ml-auto w-full max-w-[560px] overflow-hidden rounded-2xl border border-white/20 bg-slate-900/35 shadow-sm backdrop-blur-[2px]">
+    <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl border border-white/20 bg-slate-900/35 shadow-sm backdrop-blur-[2px] lg:ml-0 lg:mr-auto">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/brands-banner.jpg"
