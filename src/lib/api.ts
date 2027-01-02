@@ -21,9 +21,31 @@ export function normalizePhone(rawPhone: string): string {
   return digits;
 }
 
-export function formatVND(amount: number): string {
-  if (!amount || amount <= 0) return 'Liên hệ';
-  return new Intl.NumberFormat('vi-VN').format(amount) + ' đ';
+export function extractNumericPrice(amount: number | string | undefined): number {
+  if (typeof amount === 'number') return Number.isFinite(amount) ? amount : 0;
+  if (!amount) return 0;
+  const trimmed = String(amount).trim();
+  if (!trimmed) return 0;
+  // If masked like "1.xxx", treat as non-numeric for range filter/sort
+  if (/x/i.test(trimmed)) return 0;
+  // Take first number/range segment (e.g. "1.000.000-3.000.000" -> "1.000.000")
+  const firstPart = trimmed.split(/[-–]/)[0];
+  const digits = firstPart.replace(/\D/g, '');
+  return digits ? Number(digits) : 0;
+}
+
+export function formatVND(amount: number | string | undefined): string {
+  if (typeof amount === 'number') {
+    if (!amount || amount <= 0) return 'Liên hệ';
+    return new Intl.NumberFormat('vi-VN').format(amount) + ' đ';
+  }
+  const trimmed = String(amount || '').trim();
+  if (!trimmed || trimmed === '0') return 'Liên hệ';
+  if (/^\d+$/.test(trimmed)) {
+    const num = Number(trimmed);
+    return num > 0 ? new Intl.NumberFormat('vi-VN').format(num) + ' đ' : 'Liên hệ';
+  }
+  return trimmed;
 }
 
 export function buildZaloLink(phone: string, product?: Product): string {

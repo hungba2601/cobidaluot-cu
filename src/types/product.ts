@@ -7,7 +7,7 @@ export interface Product {
   category: ProductCategory;
   slot_number: number;
   name: string;
-  price: number;
+  price: number | string;
   status: ProductStatus;
   short_desc: string;
   description: string;

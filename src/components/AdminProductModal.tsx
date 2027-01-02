@@ -60,11 +60,14 @@ function AdminProductModalContent({
   onToast: (type: 'success' | 'error', message: string) => void;
 }) {
   const [name, setName] = useState(product.name || '');
-  const [priceText, setPriceText] = useState(
-    product.price > 0
-      ? new Intl.NumberFormat('en-US').format(product.price)
-      : ''
-  );
+  const [priceText, setPriceText] = useState(() => {
+    if (typeof product.price === 'number') {
+      return product.price > 0
+        ? new Intl.NumberFormat('en-US').format(product.price)
+        : '';
+    }
+    return String(product.price || '');
+  });
   const [status, setStatus] = useState<ProductStatus>(
     product.status === 'empty' ? 'in_stock' : product.status
   );
@@ -82,16 +85,16 @@ function AdminProductModalContent({
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handlePriceChange = (val: string) => {
-    const digits = val.replace(/\D/g, '');
-    if (!digits) {
-      setPriceText('');
-      return;
+  const parsePriceForSave = (raw: string): number | string => {
+    const trimmed = raw.trim();
+    if (!trimmed) return 0;
+    // Nếu chỉ gồm số và dấu phẩy/chấm ngăn cách nghìn chuẩn (VD: 12,500,000 hoặc 12500000) -> lưu dạng số
+    if (/^\d{1,3}(,\d{3})+$/.test(trimmed) || /^\d+$/.test(trimmed)) {
+      return Number(trimmed.replace(/,/g, '')) || 0;
     }
-    setPriceText(new Intl.NumberFormat('en-US').format(Number(digits)));
+    // Ngược lại (VD: "1.xxx", "1.000.000-3.000.000", "Liên hệ") -> lưu nguyên văn bản
+    return trimmed;
   };
-
-  const numericPrice = Number(priceText.replace(/\D/g, '')) || 0;
 
   const handleFiles = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -156,7 +159,7 @@ function AdminProductModalContent({
       const finalStatus: ProductStatus = !name.trim() ? 'empty' : status;
       const updatedPayload: Partial<Product> = {
         name: name.trim(),
-        price: numericPrice,
+        price: parsePriceForSave(priceText),
         status: finalStatus,
         short_desc: shortDesc.trim(),
         description: description.trim(),
@@ -258,14 +261,13 @@ function AdminProductModalContent({
 
             <div>
               <label className="mb-1 block text-xs font-bold text-slate-700">
-                Giá bán (VNĐ)
+                Giá bán (nhập số hoặc chữ đều được)
               </label>
               <input
                 type="text"
-                inputMode="numeric"
                 value={priceText}
-                onChange={(e) => handlePriceChange(e.target.value)}
-                placeholder="VD: 12,500,000"
+                onChange={(e) => setPriceText(e.target.value)}
+                placeholder="VD: 12500000 hoặc 1.xxx hoặc 1.000.000-3.000.000"
                 className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-[#EA580C] focus:border-[#0D9488] focus:outline-none"
               />
             </div>

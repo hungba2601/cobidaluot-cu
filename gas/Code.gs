@@ -181,7 +181,12 @@ function doGet() {
 
         // Chuẩn hóa kiểu dữ liệu
         item.slot_number = Number(item.slot_number) || 0;
-        item.price = Number(item.price) || 0;
+        if (typeof item.price === 'number') {
+          item.price = Number.isFinite(item.price) ? item.price : 0;
+        } else {
+          const rawPrice = String(item.price || '').trim();
+          item.price = /^\d+$/.test(rawPrice) ? Number(rawPrice) : rawPrice;
+        }
         try {
           item.images = typeof item.images === 'string' && item.images.trim()
             ? JSON.parse(item.images)
@@ -328,7 +333,13 @@ function doPost(e) {
         : '[]';
 
       const statusVal = p.status || 'in_stock';
-      const priceVal = Number(p.price) || 0;
+      let priceVal = 0;
+      if (typeof p.price === 'number') {
+        priceVal = Number.isFinite(p.price) ? p.price : 0;
+      } else {
+        const rawPrice = String(p.price || '').trim();
+        priceVal = /^\d+$/.test(rawPrice) ? Number(rawPrice) : rawPrice;
+      }
 
       productSheet.getRange(rowIndex, 4, 1, 8).setValues([
         [

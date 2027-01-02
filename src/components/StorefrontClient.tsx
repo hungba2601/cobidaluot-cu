@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Product, ProductCategory, StoreData } from '@/types/product';
 import {
+  extractNumericPrice,
   fetchStoreData,
   formatVND,
   getCachedStoreData,
@@ -154,7 +155,8 @@ export function StorefrontClient() {
       if ((hideEmpty || hasPriceFilter || hasTypeFilter) && isEmpty) return false;
 
       if (hasPriceFilter) {
-        if (!item.price || item.price < minPrice || item.price > maxPrice) {
+        const numeric = extractNumericPrice(item.price);
+        if (!numeric || numeric < minPrice || numeric > maxPrice) {
           return false;
         }
       }
@@ -186,15 +188,17 @@ export function StorefrontClient() {
       if (aEmpty !== bEmpty) return aEmpty ? 1 : -1;
       if (aEmpty && bEmpty) return a.slot_number - b.slot_number;
 
-      const aPrice = a.price > 0 ? a.price : Number.MAX_SAFE_INTEGER;
-      const bPrice = b.price > 0 ? b.price : Number.MAX_SAFE_INTEGER;
+      const aVal = extractNumericPrice(a.price);
+      const bVal = extractNumericPrice(b.price);
+      const aPrice = aVal > 0 ? aVal : Number.MAX_SAFE_INTEGER;
+      const bPrice = bVal > 0 ? bVal : Number.MAX_SAFE_INTEGER;
 
       if (sortBy === 'price_asc') {
         return aPrice - bPrice || a.slot_number - b.slot_number;
       }
-      // price_desc: priced items descending, "Liên hệ" (price <= 0) at end of populated items
-      const aDesc = a.price > 0 ? a.price : -1;
-      const bDesc = b.price > 0 ? b.price : -1;
+      // price_desc: priced items descending, non-numeric / "Liên hệ" at end of populated items
+      const aDesc = aVal > 0 ? aVal : -1;
+      const bDesc = bVal > 0 ? bVal : -1;
       return bDesc - aDesc || a.slot_number - b.slot_number;
     });
   }, [
