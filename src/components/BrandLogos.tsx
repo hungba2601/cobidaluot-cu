@@ -4,12 +4,12 @@ import React from 'react';
 
 export function BrandLogos() {
   return (
-    <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl border border-white/20 bg-slate-900/15 shadow-sm backdrop-blur-[1px] lg:ml-0 lg:mr-auto">
+    <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900/20 shadow-sm backdrop-blur-[2px] lg:ml-0 lg:mr-auto">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/brands-banner.jpg"
+        src="/images/brands-banner.png"
         alt="Các thương hiệu cơ bida chính hãng: Predator, Mezz Cues, Fury, Peri, HOW, J.Flowers, Cuetec, Taom, Poison, O'Min, Jacoby, Universal, Dragon, TP Cues, ALLin Cue"
-        className="block h-auto w-full object-contain brightness-110 contrast-125 mix-blend-screen opacity-90"
+        className="block h-auto w-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
       />
     </div>
   );
